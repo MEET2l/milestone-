@@ -1,0 +1,200 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(180deg, #fdf3e2, #ffd6a5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Layout */
+        .login-wrapper {
+            display: flex;
+            max-width: 1000px;
+            width: 100%;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        /* LEFT – FORM */
+        .login-box {
+            flex: 1;
+            padding: 40px 35px;
+        }
+
+        .logo img {
+            width: 120px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #333;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .forgot {
+            text-align: right;
+            margin-bottom: 18px;
+        }
+
+        .forgot a {
+            font-size: 13px;
+            color: #f6a609;
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: #f6a609;
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(246,166,9,0.4);
+        }
+
+        .btn:hover {
+            background: #e59400;
+        }
+
+        .signup {
+            margin-top: 18px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .signup a {
+            color: #f6a609;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* RIGHT – IMAGE */
+        .login-image {
+            flex: 1;
+            background: #fff6e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-image img {
+            max-width: 420px;
+            animation: float 4s ease-in-out infinite;
+            border-radius: 50%;
+        }
+
+/* ===============================
+   ENTRY ANIMATIONS
+================================ */
+.animate-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideLeft 1s ease forwards;
+}
+
+.animate-right {
+    opacity: 0;
+    transform: translateX(30px);
+    animation: slideRight 1s ease forwards;
+    animation-delay: 0.3s;
+}
+
+@keyframes slideLeft {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===============================
+   INPUT FOCUS ANIMATION
+================================ */
+input:focus {
+    outline: none;
+    border-color: #f6a609;
+    box-shadow: 0 0 0 3px rgba(246,166,9,0.15);
+    transition: all 0.2s ease;
+}
+
+/* ===============================
+   BUTTON MICRO INTERACTION
+================================ */
+.btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(246,166,9,0.45);
+}
+
+/* ===============================
+   IMAGE FLOAT (SMOOTH)
+================================ */
+.login-image img {
+    animation: float 4.5s ease-in-out infinite;
+}
+
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .login-wrapper {
+                flex-direction: column;
+            }
+
+            .login-image {
+                display: none; /* hide image on small devices */
+            }
+        }
